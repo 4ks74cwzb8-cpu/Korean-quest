@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#58cc02">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Korean Quest">
+<title>Korean Quest 🇰🇷</title>
+<style>
+:root{--green:#58cc02;--dark:#46a302;--ink:#3c3c3c;--muted:#777;--line:#e5e5e5;--bg:#fff;--soft:#f5f5f5;--blue:#1cb0f6;--pink:#ff86b7;--gold:#ffc800}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}.app{max-width:520px;margin:auto;min-height:100dvh;padding-bottom:88px}
+.top{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:19px;color:var(--dark);letter-spacing:-.5px}.stats{display:flex;gap:13px;font-weight:800}.stat{white-space:nowrap}
+main{padding:20px 18px}.eyebrow{color:var(--dark);font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:27px;line-height:1.15;margin:7px 0 8px}h2{font-size:21px;margin:0 0 8px}p{line-height:1.5;color:var(--muted);margin:7px 0 14px}
+.hero{background:#e9f9dc;border:2px solid #d5f0c0;border-radius:22px;padding:19px;margin-bottom:20px}
+.mascot{font-size:50px;float:right}.pill{display:inline-block;background:#fff;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:800;color:var(--dark)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.unit{background:#f5f5f5;border-radius:18px;padding:15px;margin-bottom:15px}
+.unit-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lesson{border:2px solid var(--line);border-bottom-width:5px;background:#fff;border-radius:16px;padding:13px 10px;text-align:center;color:var(--ink);font-weight:800;min-height:112px}
+.lesson:active{transform:translateY(2px);border-bottom-width:2px}.lesson .emoji{font-size:30px;display:block;margin-bottom:5px}.lesson small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+.primary{background:var(--green);border:0;border-bottom:4px solid var(--dark);color:white;font-weight:900;border-radius:14px;padding:14px 18px;width:100%;margin-top:12px}
+.secondary{background:#fff;border:2px solid var(--line);border-bottom-width:4px;color:var(--ink);font-weight:800;border-radius:14px;padding:12px 15px;width:100%;margin-top:9px}
+.card{border:2px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:var(--green);width:0;transition:width .25s}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:8}
+.nav{border:0;background:none;color:#888;font-weight:800;font-size:11px;padding:5px}.nav b{display:block;font-size:23px;margin-bottom:2px}.nav.active{color:var(--dark)}
+.big-korean{font-size:65px;text-align:center;font-weight:800;margin:18px 0 4px}.roman{text-align:center;color:var(--blue);font-weight:800;font-size:18px}.meaning{text-align:center;color:var(--muted);margin-bottom:18px}
+.answers{display:grid;gap:9px;margin-top:18px}.answer{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:13px;padding:14px;text-align:left;font-weight:800;color:var(--ink)}.answer.selected{border-color:var(--blue);background:#eaf8ff}.answer.correct{border-color:var(--green);background:#efffe5}.answer.wrong{border-color:#ff7777;background:#fff0f0}
+.feedback{border-radius:14px;padding:13px;margin-top:14px;font-weight:700}.good{background:#e9f9dc;color:#347b00}.bad{background:#fff0f0;color:#b33}
+.word{font-size:32px;font-weight:900;text-align:center;margin:15px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.row{display:flex;gap:9px;align-items:center}.tag{background:#fff2c2;color:#946d00;padding:6px 9px;border-radius:9px;font-size:12px;font-weight:900}
+input{width:100%;border:2px solid var(--line);border-radius:12px;padding:14px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">🦉 Korean Quest</div><div class="stats"><span class="stat">🔥 <span id="streak">0</span></span><span class="stat">⭐ <span id="xp">0</span></span><span class="stat">♥ ∞</span></div></header>
+<main id="screen"></main>
+<nav class="bottom">
+<button class="nav active" data-page="home"><b>🗺️</b>Learn</button>
+<button class="nav" data-page="words"><b>📚</b>Words</button>
+<button class="nav" data-page="practice"><b>🎯</b>Practice</button>
+<button class="nav" data-page="profile"><b>🏆</b>Profile</button>
+</nav>
+</div>
+<script>
+const lessons=[
+{id:"hangul",unit:"UNIT 1 · FIRST STEPS",title:"Your first vowels",emoji:"🔤",desc:"Meet six essential Korean vowels.",items:[
+["ㅏ","a","ah"],["ㅓ","eo","uh"],["ㅗ","o","oh"],["ㅜ","u","oo"],["ㅡ","eu","eu"],["ㅣ","i","ee"]]},
+{id:"greetings",unit:"UNIT 2 · SAY HELLO",title:"Your first greetings",emoji:"👋",desc:"Start a friendly conversation.",items:[
+["안녕하세요","annyeonghaseyo","Hello"],["감사합니다","gamsahamnida","Thank you"],["네","ne","Yes"],["아니요","aniyo","No"],["안녕히 가세요","annyeonghi gaseyo","Goodbye (to someone leaving)"]]},
+{id:"introduce",unit:"UNIT 3 · ABOUT YOU",title:"Introduce yourself",emoji:"🙋",desc:"Say your name and where you're from.",items:[
+["저는","jeoneun","I am / as for me"],["이름","ireum","Name"],["몽골","Monggol","Mongolia"],["사람","saram","Person"],["만나서 반가워요","mannaseo bangawoyo","Nice to meet you"]]},
+{id:"chat",unit:"UNIT 4 · REAL CONVERSATIONS",title:"Everyday chat",emoji:"💬",desc:"Use simple phrases in real life.",items:[
+["뭐 해요?","mwo haeyo?","What are you doing?"],["괜찮아요","gwaenchanayo","It's okay"],["좋아요","joayo","I like it / It's good"],["잠깐만요","jamkkanmanyo","Just a moment"],["잘 자요","jal jayo","Good night"]]}
+];
+const vocab=lessons.flatMap(l=>l.items.map(x=>({ko:x[0],roman:x[1],en:x[2],unit:l.title})));
+let data=JSON.parse(localStorage.getItem("kq-data")||'{"xp":0,"done":[],"streak":0,"lastDay":""}');
+let page="home",activeLesson=null,index=0,selected=-1,checked=false,sessionCorrect=0;
+function save(){localStorage.setItem("kq-data",JSON.stringify(data));document.getElementById("xp").textContent=data.xp;document.getElementById("streak").textContent=data.streak}
+function daily(){let d=new Date().toISOString().slice(0,10);if(data.lastDay!==d){let y=new Date(Date.now()-86400000).toISOString().slice(0,10);data.streak=data.lastDay===y?data.streak+1:1;data.lastDay=d;save()}}
+function render(){
+document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+let s=document.getElementById("screen");
+if(page==="home"){s.innerHTML=`<section class="hero"><span class="mascot">🦉</span><div class="eyebrow">YOUR KOREAN ADVENTURE</div><h1>안녕하세요!<br>Ready to learn Korean?</h1><p>Little lessons. Real conversations. Your own pace.</p><span class="pill">♥ Unlimited hearts · Always free</span></section><div class="section-head"><h2>Your learning path</h2><span class="tag">${data.done.length}/${lessons.length} complete</span></div>${lessons.map((l,i)=>`<section class="unit"><div class="unit-title"><div><div class="eyebrow">${l.unit}</div><h2>${l.title}</h2><div class="muted">${l.desc}</div></div><span style="font-size:30px">${l.emoji}</span></div><div class="progress"><span style="width:${data.done.includes(l.id)?100:0}%"></span></div><button class="primary" onclick="startLesson('${l.id}')">${data.done.includes(l.id)?"Review lesson":"Start lesson"} →</button></section>`).join("")}`}
+if(page==="words"){s.innerHTML=`<div class="eyebrow">YOUR VOCABULARY</div><h1>Word collection 📚</h1><p>Review the words you've met so far.</p>${vocab.map(v=>`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:23px">${v.ko}</b><span class="tag">${v.unit}</span></div><div style="color:#1cb0f6;font-weight:800">${v.roman}</div><div>${v.en}</div></div>`).join("")}`}
+if(page==="practice"){s.innerHTML=`<div class="eyebrow">QUICK PRACTICE</div><h1>Let's review! 🎯</h1><p>Practice a random phrase from your beginner course.</p><div class="card"><div class="big-korean">안녕하세요</div><div class="roman">annyeonghaseyo</div><div class="meaning">Hello</div><button class="primary" onclick="startLesson('greetings')">Practice greetings</button></div><div class="card"><h2>Conversation mission 💬</h2><p>Try saying hello, thanking someone, and introducing yourself. Conversation practice unlocks as you complete the first lessons.</p><button class="secondary" onclick="startLesson('introduce')">Practice introductions</button></div>`}
+if(page==="profile"){s.innerHTML=`<div class="eyebrow">YOUR JOURNEY</div><h1>Look at you go! 🏆</h1><div class="card"><div class="row" style="justify-content:space-around;text-align:center"><div><div style="font-size:32px">⭐</div><h2>${data.xp}</h2><div class="muted">Total XP</div></div><div><div style="font-size:32px">🔥</div><h2>${data.streak}</h2><div class="muted">Day streak</div></div><div><div style="font-size:32px">🏅</div><h2>${data.done.length}</h2><div class="muted">Lessons done</div></div></div></div><div class="card"><h2>Learning promise</h2><p>Unlimited hearts. Unlimited retries. Mistakes are part of learning. ❤️</p></div><button class="secondary" onclick="if(confirm('Reset all Korean Quest progress on this device?')){data={xp:0,done:[],streak:0,lastDay:''};save();render()}">Reset progress</button>`}
+}
+function startLesson(id){activeLesson=lessons.find(l=>l.id===id);index=0;selected=-1;checked=false;sessionCorrect=0;showQuestion()}
+function showQuestion(){let s=document.getElementById("screen"),item=activeLesson.items[index];let opts=[item[2],...activeLesson.items.filter(x=>x!==item).map(x=>x[2])].slice(0,4);opts=opts.sort((a,b)=>a===item[2]?-1:b===item[2]?1:0);window.currentOptions=opts;
+s.innerHTML=`<div class="row" style="justify-content:space-between"><button class="secondary" style="width:auto;margin:0;padding:8px 13px" onclick="page='home';render()">✕ Exit</button><b style="color:#e66b83">♥ ∞</b><b>${index+1}/${activeLesson.items.length}</b></div><div class="progress" style="margin:18px 0"><span style="width:${index/activeLesson.items.length*100}%"></span></div><div class="eyebrow">${activeLesson.unit}</div><h1>What does this mean?</h1><div class="big-korean">${item[0]}</div><div class="roman">${item[1]}</div><div class="answers">${opts.map((o,i)=>`<button class="answer ${checked&&o===item[2]?"correct":checked&&i===selected?"wrong":selected===i?"selected":""}" onclick="choose(${i})">${o}</button>`).join("")}</div><div id="feedback"></div><button class="primary" id="check" ${selected<0?"disabled":""} onclick="checkAnswer()">${checked?"Continue":"Check answer"}</button>`}
+function choose(i){if(checked)return;selected=i;showQuestion()}
+function checkAnswer(){if(!checked){checked=true;let item=activeLesson.items[index],correct=window.currentOptions[selected]===item[2];if(correct){sessionCorrect++;data.xp+=10;save()}let f=document.getElementById("feedback");f.innerHTML=`<div class="feedback ${correct?"good":"bad"}">${correct?"Correct! Amazing! 🎉":"Not quite — that's okay! ❤️"}<br><span style="font-weight:500">${item[0]} means “${item[2]}”.</span></div>`;document.getElementById("check").textContent="Continue";}else{if(index<activeLesson.items.length-1){index++;selected=-1;checked=false;showQuestion()}else{if(!data.done.includes(activeLesson.id))data.done.push(activeLesson.id);save();document.getElementById("screen").innerHTML=`<div style="text-align:center;padding:35px 8px"><div style="font-size:75px">🎉🦉</div><div class="eyebrow">LESSON COMPLETE</div><h1>잘했어요!</h1><p>Well done! You earned ${sessionCorrect*10} XP in this lesson.</p><div class="card"><h2>⭐ ${sessionCorrect*10} XP earned</h2><p>You can repeat this lesson anytime. Your hearts are always unlimited.</p></div><button class="primary" onclick="page='home';render()">Back to learning path</button></div>`;}}}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.page;render()}));
+daily();save();render();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body>
+</html>
